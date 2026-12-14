@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What’s Your Life Path Number? — GG33</title>
+<meta name="description" content="Add your birthday and see your Life Path number and your Chinese zodiac sign right away.">
+<meta name="author" content="Gary Grinberg - The Numbers Guy">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://gg33academy.org/birthday.html">
+<meta property="og:title" content="What’s Your Life Path Number? — GG33">
+<meta property="og:description" content="Add your birthday and see your Life Path number and your Chinese zodiac sign right away.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gg33academy.org/birthday.html">
+<meta name="twitter:card" content="summary">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { background:#1e1e1e; color:#e8e8e8; font-family:'Arial',sans-serif; min-height:100%; }
+nav { background:#141414; border-bottom:1px solid rgba(255,165,0,0.15); display:flex; justify-content:center; flex-wrap:wrap; align-items:center; }
+nav a { font-family:'Arial Narrow',Arial,sans-serif; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,165,0,0.45); text-decoration:none; padding:10px 16px; border-right:1px solid rgba(255,165,0,0.1); transition:color .2s; }
+nav a:last-child { border-right:none; }
+nav a:hover { color:#ffa500; }
+nav a.nav-cta { background:linear-gradient(135deg,#ff8c00,#ffa500); color:#000 !important; font-weight:900; padding:8px 16px; margin:6px 8px; border-radius:5px; border-right:none; }
+nav a.nav-redeem { color:#ffa500; border-right:none; }
+a { color:#ffa500; text-decoration:none; }
+a:hover { color:#ffb733; }
+.hero { text-align:center; padding:34px 20px 24px; background:#141414; border-bottom:1px solid rgba(255,165,0,0.1); }
+.logo { font-size:2.4em; font-weight:900; color:#ffa500; font-family:'Arial Black',sans-serif; text-shadow:0 2px 4px rgba(0,0,0,0.5); margin-bottom:8px; }
+.hero h1 { font-size:1.35em; color:#fff; text-transform:uppercase; letter-spacing:2px; margin-bottom:10px; line-height:1.3; }
+.hero-desc { font-size:1em; color:#aaa; line-height:1.6; max-width:520px; margin:0 auto; }
+.container { max-width:520px; margin:0 auto; padding:24px 16px 40px; }
+.card { background:rgba(255,165,0,0.06); border:1px solid rgba(255,165,0,0.15); border-radius:8px; padding:26px 22px; }
+.card [hidden] { display:none; }
+.form-group { margin-bottom:16px; text-align:left; }
+.form-group label, .group-label { display:block; margin-bottom:6px; font-weight:600; color:#ddd; font-size:0.9em; }
+.form-group input { width:100%; padding:12px 16px; border:1px solid rgba(255,165,0,0.2); border-radius:6px; background:rgba(50,50,50,0.8); color:#fff; font-size:16px; }
+.form-group input::placeholder { color:rgba(255,255,255,0.4); }
+.form-group input:focus, .bday-row select:focus { outline:none; border-color:#ffa500; box-shadow:0 0 8px rgba(255,165,0,0.2); }
+.bday-row { display:grid; grid-template-columns:1.5fr 1fr 1.1fr; gap:8px; }
+@media(max-width:360px) { .bday-row { grid-template-columns:1fr 1fr; } .bday-row select:first-child { grid-column:1 / -1; } }
+.bday-row select { width:100%; padding:12px 10px; border:1px solid rgba(255,165,0,0.2); border-radius:6px; background:rgba(50,50,50,0.8); color:#fff; font-size:16px; color-scheme:dark; }
+.checkbox-group { display:flex; align-items:flex-start; gap:10px; margin-bottom:18px; text-align:left; }
+.checkbox-group input[type="checkbox"] { width:auto; margin:4px 0 0; accent-color:#ffa500; }
+.checkbox-group label { font-size:0.85em; color:#aaa; line-height:1.4; }
+.checkbox-group label a { text-decoration:underline; }
+.submit-btn { width:100%; padding:14px; background:linear-gradient(135deg,#ff8c00,#ffa500); border:none; border-radius:6px; color:#000; font-size:15px; font-weight:bold; cursor:pointer; text-transform:uppercase; letter-spacing:1px; }
+.submit-btn:hover { background:linear-gradient(135deg,#ffa500,#ffb84d); }
+.submit-btn:disabled { opacity:.65; cursor:wait; }
+.signup-status { margin-top:16px; line-height:1.6; color:#ddd; }
+.signup-status[data-kind="error"] { color:#ffb8ad; }
+.result-title { color:#ffa500; font-size:1.15em; margin-bottom:14px; text-align:center; }
+.bday-result { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:18px; }
+.bday-result div { display:flex; flex-direction:column; justify-content:space-between; padding:16px 8px; border:1px solid rgba(255,165,0,0.3); border-radius:8px; background:rgba(255,165,0,0.06); text-align:center; }
+.bday-result span { display:block; font-size:0.72em; letter-spacing:1.2px; text-transform:uppercase; color:#ffa500; margin-bottom:6px; }
+.bday-result strong { display:block; color:#fff; font-size:1.6em; line-height:1.2; overflow-wrap:anywhere; }
+.result-copy { color:#ccc; font-size:0.95em; line-height:1.65; margin-bottom:16px; }
+.bday-link { color:#ffc36b; font-weight:bold; text-decoration:underline; }
+.footer { text-align:center; padding:24px; border-top:1px solid rgba(255,165,0,0.08); margin-top:20px; }
+.footer p { font-size:0.8em; color:#444; line-height:1.6; }
+.footer a { color:#666; }
+</style>
+<link rel="icon" type="image/png" href="/favicon.png"></head>
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="archive.html">Archive</a>
+  <a href="about.html">About</a>
+  <a href="terms.html">Terms</a>
+  <a href="https://checkout.gg33academy.org/redeem" class="nav-redeem">Redeem Code</a>
+  <a href="https://checkout.gg33academy.org" class="nav-cta">Get Reading</a>
+</nav>
+
+<header class="hero">
+  <div class="logo">GG33</div>
+  <h1>What’s your Life Path?</h1>
+  <p class="hero-desc">Add your birthday and see your Life Path number and your Chinese zodiac sign right now.</p>
+</header>
+
+<main class="container">
+  <div class="card">
+    <form id="birthdayForm" novalidate>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+      </div>
+      <div class="form-group">
+        <span class="group-label" id="bday-label">Your birthday</span>
+        <div class="bday-row" role="group" aria-labelledby="bday-label">
+          <select id="bdayMonth" name="month" aria-label="Birth month" autocomplete="bday-month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+          <select id="bdayDay" name="day" aria-label="Birth day" autocomplete="bday-day"><option value="">Day</option></select>
+          <select id="bdayYear" name="year" aria-label="Birth year" autocomplete="bday-year"><option value="">Year</option></select>
+        </div>
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="agree" name="agree" required>
+        <label for="agree">Yes, save my birthday and send me the GG33 newsletter and occasional offers. I can unsubscribe anytime. <a href="privacy-policy.html">Privacy Policy</a></label>
+      </div>
+      <button type="submit" class="submit-btn">Show My Life Path</button>
+      <p id="birthdayStatus" class="signup-status" role="status" aria-live="polite"></p>
+      <noscript><p>Please enable JavaScript to use this page.</p></noscript>
+    </form>
+    <div id="birthdayResult" tabindex="-1" hidden>
+      <h2 class="result-title">Here’s yours.</h2>
+      <div class="bday-result" id="resultGrid">
+        <div id="resultLifePathBox"><span>Life Path number</span><strong id="resultLifePath"></strong></div>
+        <div id="resultZodiacBox"><span>Chinese zodiac sign</span><strong id="resultZodiac"></strong></div>
+      </div>
+      <p class="result-copy" id="resultSaved" hidden>Your birthday is saved.</p>
+      <p class="result-copy">Your Life Path is one part of the picture. A Personal Numerology Reading shows what your number says about you, your Chinese zodiac sign read together with your Life Path, and your Power Years and Enemy Years.</p>
+      <p class="result-copy"><a class="bday-link" id="readingLink" href="https://checkout.gg33academy.org/">Get my reading</a></p>
+    </div>
+  </div>
+</main>
+
+<div class="footer">
+  <p>GG33 Numerology Academy &nbsp;|&nbsp; Miami, FL</p>
+  <p style="margin-top:4px;">&copy; 2026 GG33 Numerology Academy. All rights reserved.</p>
+  <p style="margin-top:6px;"><a href="privacy-policy.html">Privacy Policy</a> &nbsp;•&nbsp; <a href="terms.html">Terms of Service</a> &nbsp;•&nbsp; <a href="about.html">About</a></p>
+</div>
+
+<script>
+// The checkout works out the Life Path and the Chinese zodiac sign from the birthday (nothing is
+// calculated in this page) and saves the birthday with the newsletter signup. The email is sent
+// in the request body only, never in a URL.
+const birthdayForm = document.getElementById('birthdayForm');
+const birthdayStatus = document.getElementById('birthdayStatus');
+const birthdayResult = document.getElementById('birthdayResult');
+(() => {
+  const day = document.getElementById('bdayDay');
+  const year = document.getElementById('bdayYear');
+  for (let d = 1; d <= 31; d++) day.add(new Option(String(d), String(d)));
+  for (let y = new Date().getFullYear(); y >= 1920; y--) year.add(new Option(String(y), String(y)));
+  // A referral code on this page's own link (?ref=code) is carried to the reading link, nothing else is.
+  const ref = (new URLSearchParams(window.location.search).get('ref') || '').trim().toLowerCase();
+  if (/^[a-z0-9_-]{1,40}$/.test(ref)) {
+    document.getElementById('readingLink').href = 'https://checkout.gg33academy.org/?ref=' + encodeURIComponent(ref);
+  }
+})();
+function showBirthdayResult(data) {
+  const lifePath = (typeof data.life_path === 'number' || typeof data.life_path === 'string') ? String(data.life_path).trim() : '';
+  const sign = typeof data.chinese_zodiac === 'string' ? data.chinese_zodiac.trim() : '';
+  document.getElementById('resultLifePath').textContent = lifePath;
+  document.getElementById('resultZodiac').textContent = sign;
+  document.getElementById('resultLifePathBox').hidden = !lifePath;
+  document.getElementById('resultZodiacBox').hidden = !sign;
+  document.getElementById('resultGrid').hidden = !lifePath && !sign;
+  document.getElementById('resultSaved').hidden = Boolean(lifePath || sign);
+  birthdayForm.hidden = true;
+  birthdayResult.hidden = false;
+  birthdayResult.focus();
+}
+birthdayForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const send = birthdayForm.querySelector('button[type="submit"]');
+  if (send.disabled) return;
+  const emailInput = birthdayForm.elements.namedItem('email');
+  const agree = birthdayForm.elements.namedItem('agree');
+  const email = emailInput.value.trim();
+  const m = Number(birthdayForm.elements.namedItem('month').value);
+  const d = Number(birthdayForm.elements.namedItem('day').value);
+  const y = Number(birthdayForm.elements.namedItem('year').value);
+  birthdayStatus.dataset.kind = 'error';
+  if (!email || !emailInput.checkValidity()) { birthdayStatus.textContent = 'Enter your email address.'; emailInput.focus(); return; }
+  if (!m || !d || !y) { birthdayStatus.textContent = 'Pick your month, day and year.'; return; }
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d || date.getTime() > Date.now()) {
+    birthdayStatus.textContent = 'That date doesn’t look right. Check the month, day and year.';
+    return;
+  }
+  if (!agree.checked) { birthdayStatus.textContent = 'Tick the box to save your birthday and get the newsletter.'; agree.focus(); return; }
+  send.disabled = true;
+  send.textContent = 'One moment…';
+  birthdayStatus.textContent = '';
+  birthdayStatus.dataset.kind = '';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch('https://checkout.gg33academy.org/api/subscribe', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      signal: controller.signal,
+      body: JSON.stringify({email: email, birthday: `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`, source: 'newsletter', consent: true})
+    });
+    const data = await response.json();
+    if (!response.ok || data.ok !== true) throw new Error(data.error || 'We could not save your birthday. Please try again.');
+    showBirthdayResult(data);
+  } catch (error) {
+    birthdayStatus.dataset.kind = 'error';
+    birthdayStatus.textContent = error.name === 'AbortError'
+      ? 'Your connection timed out. Please try again.'
+      : (error instanceof SyntaxError || error instanceof TypeError)
+        ? 'We could not reach the service. Please try again in a moment.'
+        : error.message;
+  } finally {
+    clearTimeout(timeout);
+    send.disabled = false;
+    send.textContent = 'Show My Life Path';
+  }
+});
+</script>
+</body>
+</html>
